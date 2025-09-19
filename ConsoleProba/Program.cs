@@ -7,44 +7,24 @@ double bSzam=Convert.ToDouble (Console.ReadLine());
 Console.Write("Milyen műveletet hajtsunk végre? [+ - * /] :");
 string muvelet=Console.ReadLine();
 
-if (muvelet == "+")
-    Console.WriteLine("Eredmény: " + (aSzam + bSzam));
-else if (muvelet == "-")
-    Console.WriteLine("Eredmény: " + (aSzam - bSzam));
-else if (muvelet == "*")
-    Console.WriteLine("Eredmény: " + (aSzam * bSzam));
+string[] validOperators = { "+", "-", "*", "/" };
+if (!validOperators.Contains(muvelet))
+{
+    Console.WriteLine("Hibás műveleti jel!");
+}
 else
-{if (bSzam != 0)
-    Console.WriteLine("Eredmény: " + (aSzam / bSzam)); 
-else
-    Console.WriteLine("0-val nem lehet osztani!");
-}
-
-string a = "+";
-string b = "-";
-string c = "*";
-string d = "/";
-string? v = muvelet;
-bool v1 = v != a;
-bool v2 = v != b;
-bool v3 = v != c;
-bool v4 = v != d;
-if (muvelet != a)
 {
-        Console.WriteLine("Hibás műveleti jel, kérem próbálja újra!");
-}
-
-else if (muvelet != b)
-{
-    Console.WriteLine("Hibás műveleti jel, kérem próbálja újra!");
-}
-
-else if (muvelet != c)
-{
-    Console.WriteLine("Hibás műveleti jel, kérem próbálja újra!");
-}
-
-if (muvelet != d)
-{
-    Console.WriteLine("Hibás műveleti jel, kérem próbálja újra!");
+    if (muvelet == "+")
+        Console.WriteLine("Eredmény: " + (aSzam + bSzam));
+    else if (muvelet == "-")
+        Console.WriteLine("Eredmény: " + (aSzam - bSzam));
+    else if (muvelet == "*")
+        Console.WriteLine("Eredmény: " + (aSzam * bSzam));
+    else // muvelet == "/"
+    {
+        if (bSzam != 0)
+            Console.WriteLine("Eredmény: " + (aSzam / bSzam));
+        else
+            Console.WriteLine("0-val nem lehet osztani!");
+    }
 }
